@@ -1,4 +1,4 @@
 {
 	"validateTags" : true,
-	"validTags" : ["Jump","Bounty", "Deathmatch"]
+	"validTags" : ["Jump","Bounty", "Deathmatch", "FFA", "TDM", "CTF", "KOTH"]
 }
