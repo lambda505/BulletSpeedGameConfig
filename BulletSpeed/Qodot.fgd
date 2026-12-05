@@ -45,6 +45,7 @@
 ]
 
 @SolidClass = mover : "Moving brush." [
+	onready_translation(string) :  : "0.0 0.0 0.0"
 	rotation(string) :  : "0.0 0.0 0.0"
 	scale(string) :  : "1.0 1.0 1.0"
 	speed(float) :  : "1.0"
@@ -130,12 +131,16 @@
 	JumpDirection(string) :  : "0.0 0.0 0.0"
 ]
 
-@PointClass color(204 114 255) model("textures/models/flag/flag.gltf") size(-32.0 -32.0 -8.0, 32.0 32.0 32.0) = Flag_Spawner : "Spawn flag for defined team" [
+@PointClass color(204 114 255) model("textures/models/flag/flag.gltf") size(-32.0 -32.0 -8.0, 32.0 32.0 32.0) = Flag_Spawner : "Spawns a flag. FlagTeamIndex: 0 = neutral/white, 1 = blue, 2 = red." [
 	FlagTeamIndex(integer) :  : 0
 ]
 
+@SolidClass color(51 204 51) = ctf_receive_zone : "CTF capture zone. TeamIndex: 0 = neutral (scores any flag), 1 = blue, 2 = red." [
+	TeamIndex(integer) :  : 0
+]
+
 @PointClass color(255 207 0) size(-8.0 -8.0 -8.0, 8.0 8.0 8.0) = Gamemode : "Define the map base gamemode and startWeapons" [
-	GameMode(string) :  : "FFA"
+	GameMode(string) : "FFA, TDM, CTF, KOTH, JMP, ARENA. For BOUNTY use bounty_settings instead." : "FFA"
 	StartWeapons(string) :  : "REVOLVER,SMG"
 ]
 
@@ -149,6 +154,7 @@
 
 @SolidClass color(204 204 204) = dialogue_trigger : "Create a dialogue containing the defined dialogue ressource content" [
 	Delay(float) :  : "0.0"
+	BountyEvent(string) : "Optional bounty objective EventId to report when the local player enters." : ""
 	DialoguePath(string) :  : "res://dialogues/ressources/tutorial_dialogue.dialogue"
 	DialogueStart(string) :  : "start"
 	OneTime(string) :  : "true"
@@ -157,4 +163,26 @@
 @SolidClass color(204 204 204) = tutorial_trigger : "Create a tutorial box containing the defined tutorial ressource content" [
 	OneTime(string) :  : "true"
 	TutorialPath(string) :  : "res://dialogues/tutorials/tutorial_bhop.tres"
+]
+
+@PointClass color(255 191 26) model("textures/models/crown/crown.glb") size(-32.0 -32.0 -8.0, 32.0 32.0 32.0) = crown_spawner : "Spawns the KOTH crown." [
+]
+
+@SolidClass color(255 191 26) = koth_receive_zone : "KOTH scoring zone. Crown holders earn one point per second inside." [
+]
+
+@SolidClass color(204 204 204) = bounty_event : "Report an objective event when the local non-bot player enters. Does not complete the bounty." [
+	EventId(string) : "Must match a BountyStage event_id in the selected catalog definition." : ""
+	OneTime(string) : "Use false for counted objectives that allow repeated entries." : "true"
+	FinishMission(string) :  : "false"
+]
+
+@SolidClass color(204 204 204) = bounty_finish : "Authoritative bounty exit: saves completion and plays the definition's completion scene." [
+	EventId(string) : "Optional final objective event_id. Leave empty to finish without reporting an event." : ""
+	OneTime(string) :  : "true"
+	FinishMission(string) :  : "true"
+]
+
+@PointClass color(148 36 242) size(-8.0 -8.0 -8.0, 16.0 16.0 16.0) = bounty_settings : "Select the catalog bounty for this offline map. Place exactly one per bounty map." [
+	BountyId(string) : "Stable bounty_id registered in scripts/Missions/bounty_catalog.tres. Its scene must point to this map." : ""
 ]
